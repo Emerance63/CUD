@@ -4,7 +4,6 @@ import { useAuth } from "../context/AuthContext";
 
 function Register() {
   const [form, setForm] = useState({
-    name: "",
     email: "",
     password: "",
     confirmPassword: "",
@@ -35,7 +34,7 @@ function Register() {
     }
 
     try {
-      await register(form);
+      await register({ email: form.email, password: form.password });
       navigate("/verify-otp", { state: { email: form.email } });
     } catch (authError) {
       setError(authError.response?.data?.error || authError.message);
@@ -57,17 +56,6 @@ function Register() {
         )}
 
         <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
-          <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">
-            Name
-            <input
-              name="name"
-              value={form.name}
-              onChange={handleChange}
-              required
-              className="rounded border border-gray-300 px-4 py-2 font-normal focus:outline-none focus:ring-2 focus:ring-blue-400"
-            />
-          </label>
-
           <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">
             Email
             <input

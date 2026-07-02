@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { verifyOtpRequest, sendOtpRequest } from "../services/authService";
+import { verifyEmailRequest, resendVerificationRequest } from "../services/authService";
 
 function VerifyOtp() {
   const [otp, setOtp] = useState("");
@@ -29,10 +29,9 @@ function VerifyOtp() {
 
     setLoading(true);
     try {
-      await verifyOtpRequest(email, otp);
+      await verifyEmailRequest(email, otp);
       navigate("/login", { replace: true });
     } catch (err) {
-      console.error("OTP verify error:", err.response?.data);
       const msg = err.response?.data?.message || err.response?.data?.error || "Invalid OTP. Please try again.";
       const isExpired = msg.toLowerCase().includes("expir");
       setExpired(isExpired);
@@ -49,7 +48,7 @@ function VerifyOtp() {
     setExpired(false);
     setResending(true);
     try {
-      await sendOtpRequest(email);
+      await resendVerificationRequest(email);
       setMessage("A new OTP has been sent to your email.");
     } catch (err) {
       const msg = err.response?.data?.message || err.response?.data?.error || "Failed to resend OTP.";
