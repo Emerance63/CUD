@@ -1,48 +1,33 @@
 import axios from "axios";
 
-const API_BASE_URL =
-  "https://sms-express-app-1-production-a843.up.railway.app/api/auth";
-const TOKEN_KEY = "story_app_token";
-const USER_KEY = "story_app_current_user";
+const BASE = "https://sms-express-app-1-production-a843.up.railway.app/api/auth";
 
-const authApi = axios.create({ baseURL: API_BASE_URL });
+const api = axios.create({ baseURL: BASE });
 
-export const loginRequest = async (credentials) => {
-  const response = await authApi.post("/login", credentials);
-  return response.data;
-};
+export const registerRequest = (data) => api.post("/register", data).then(r => r.data);
+export const verifyEmailRequest = (email, otp) => api.post("/verify-email", { email, otp }).then(r => r.data);
+export const resendVerificationRequest = (email) => api.post("/resend-verification", { email }).then(r => r.data);
+export const loginRequest = (data) => api.post("/login", data).then(r => r.data);
+export const refreshTokenRequest = (refreshToken) => api.post("/refresh-token", { refreshToken }).then(r => r.data);
+export const logoutRequest = (refreshToken) => api.post("/logout", { refreshToken }).then(r => r.data);
+export const forgotPasswordRequest = (email) => api.post("/forgot-password", { email }).then(r => r.data);
+export const resetPasswordRequest = (email, otp, newPassword) => api.post("/reset-password", { email, otp, newPassword }).then(r => r.data);
 
-export const registerRequest = async (values) => {
-  const response = await authApi.post("/register", values);
-  return response.data;
-};
-
-export const verifyEmailRequest = async (email, otp) => {
-  const response = await authApi.post("/verify-email", { email, otp });
-  return response.data;
-};
-
-export const resendVerificationRequest = async (email) => {
-  const response = await authApi.post("/resend-verification", { email });
-  return response.data;
-};
-
-export const saveSession = (user, token) => {
-  localStorage.setItem(TOKEN_KEY, token);
-  localStorage.setItem(USER_KEY, JSON.stringify(user));
+export const saveSession = (user, accessToken, refreshToken) => {
+  localStorage.setItem("sms_user", JSON.stringify(user));
+  localStorage.setItem("sms_token", accessToken);
+  localStorage.setItem("sms_refresh", refreshToken);
 };
 
 export const clearSession = () => {
-  localStorage.removeItem(TOKEN_KEY);
-  localStorage.removeItem(USER_KEY);
+  localStorage.removeItem("sms_user");
+  localStorage.removeItem("sms_token");
+  localStorage.removeItem("sms_refresh");
 };
 
-export const getToken = () => localStorage.getItem(TOKEN_KEY);
-
+export const getToken = () => localStorage.getItem("sms_token");
+export const getRefreshToken = () => localStorage.getItem("sms_refresh");
 export const getSavedUser = () => {
-  try {
-    return JSON.parse(localStorage.getItem(USER_KEY)) ?? null;
-  } catch {
-    return null;
-  }
+  try { return JSON.parse(localStorage.getItem("sms_user")) ?? null; }
+  catch { return null; }
 };
