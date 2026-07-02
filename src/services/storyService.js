@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API_URL =
-  "https://sms-express-app-1-production-a843.up.railway.app/api/stories";
+  "/api/stories"; // Adjust this to your actual API endpoint
 
 const getAuthHeaders = () => {
   const token = localStorage.getItem("story_app_token");
