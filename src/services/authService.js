@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const BASE = "https://sms-express-app-1-production-a843.up.railway.app/api/auth";
+const BASE = "/api/auth";
 
 const api = axios.create({ baseURL: BASE });
 
